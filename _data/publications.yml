@@ -1,5 +1,5 @@
 stats:
-  refereed_publications: 35
+  refereed_publications: 36
   first_author_papers: 12
   h_index: 22
 
@@ -185,6 +185,21 @@ sections:
   - id: co-author
     title: Co-author
     entries:
+      - cite_key: Morgan2026HWOBiosignatures
+        entry_type: article
+        authors_html: "Morgan, R., Turmon, M., <strong>Damiano, M.</strong>, Savransky, D., Arney, G., Hu, R., Mennesson, B., Mamajek, E., Tokadjian, A., Roberge, A., Robinson, T."
+        authors_bibtex: "Morgan, R. and Turmon, M. and Damiano, M. and Savransky, D. and Arney, G. and Hu, R. and Mennesson, B. and Mamajek, E. and Tokadjian, A. and Roberge, A. and Robinson, T."
+        title: "Revolutionizing design: optimizing HWO architecture for biosignature detection from NUV to NIR wavelengths"
+        link_url: "https://doi.org/10.1117/1.JATIS.12.4.041048"
+        link_label: "JATIS, Vol. 12, Issue 4, 041048"
+        display_date: "Dec 2026"
+        year: "2026"
+        month: "dec"
+        journal: "JATIS"
+        volume: "12"
+        number: "4"
+        pages: "041048"
+        doi: "10.1117/1.JATIS.12.4.041048"
       - cite_key: Burri2026DominantAtmospheres
         entry_type: article
         authors_html: "Burri, N., <strong>Damiano, M.</strong>, Hu, R."
