@@ -437,11 +437,11 @@ sections:
         author_literal: "{The JWST Transiting Exoplanet Community Early Release Science Team}"
         title: "A Benchmark JWST Near-Infrared Spectrum for the Exoplanet WASP-39b"
         link_url: "https://www.nature.com/articles/s41550-024-02292-x"
-        link_label: "Nature"
+        link_label: "Nature Astronomy"
         display_date: "Jul 2024"
         year: "2024"
         month: "jul"
-        journal: "Nature"
+        journal: "Nature Astronomy"
       - cite_key: Hu2024SecondaryAtmosphere
         entry_type: article
         authors_html: "Hu, R., Bello-Arufe, A., Zhang, M., Paragas, K., Zilinskas, M., van Buchem, C., Bess, M., Patel, J., Ito, Y., <strong>Damiano, M.</strong>, Scheucher, M., Oza, A.V., Knutson, H.A., Miguel, Y., Dragomir, D., Brandeker, A., Demory, B.O."
@@ -557,21 +557,6 @@ sections:
         volume: "155"
         pages: "156"
         doi: "10.3847/1538-3881/aaaf75"
-      - cite_key: Tsiaras2016Atmosphere55CncE
-        entry_type: article
-        authors_html: "Tsiaras, A., Rocchetto, M., Waldmann, I. P., Venot, O., Varley, R., Morello, G., <strong>Damiano, M.</strong>, Tinetti, G., Barton, E. J., Yurchenko, S. N., Tennyson, J."
-        authors_bibtex: "Tsiaras, A. and Rocchetto, M. and Waldmann, I. P. and Venot, O. and Varley, R. and Morello, G. and Damiano, M. and Tinetti, G. and Barton, E. J. and Yurchenko, S. N. and Tennyson, J."
-        title: "Detection of an Atmosphere Around the Super-Earth 55 Cancri e"
-        link_url: "https://doi.org/10.3847/0004-637X/820/2/99"
-        link_label: "ApJ, 820, 99"
-        display_date: "Apr 2016"
-        year: "2016"
-        month: "apr"
-        journal: "ApJ"
-        volume: "820"
-        number: "2"
-        pages: "99"
-        doi: "10.3847/0004-637X/820/2/99"
       - cite_key: Tsiaras2016HD209458b
         entry_type: article
         authors_html: "Tsiaras, A., Waldmann, I. P., Rocchetto, M., Varley, R., Morello, G., <strong>Damiano, M.</strong>, Tinetti, G."
@@ -587,6 +572,21 @@ sections:
         number: "2"
         pages: "202"
         doi: "10.3847/0004-637X/832/2/202"
+      - cite_key: Tsiaras2016Atmosphere55CncE
+        entry_type: article
+        authors_html: "Tsiaras, A., Rocchetto, M., Waldmann, I. P., Venot, O., Varley, R., Morello, G., <strong>Damiano, M.</strong>, Tinetti, G., Barton, E. J., Yurchenko, S. N., Tennyson, J."
+        authors_bibtex: "Tsiaras, A. and Rocchetto, M. and Waldmann, I. P. and Venot, O. and Varley, R. and Morello, G. and Damiano, M. and Tinetti, G. and Barton, E. J. and Yurchenko, S. N. and Tennyson, J."
+        title: "Detection of an Atmosphere Around the Super-Earth 55 Cancri e"
+        link_url: "https://doi.org/10.3847/0004-637X/820/2/99"
+        link_label: "ApJ, 820, 99"
+        display_date: "Apr 2016"
+        year: "2016"
+        month: "apr"
+        journal: "ApJ"
+        volume: "820"
+        number: "2"
+        pages: "99"
+        doi: "10.3847/0004-637X/820/2/99"
 
   - id: conference-proceedings-and-white-papers
     title: Conference Proceedings and White Papers
@@ -607,6 +607,19 @@ sections:
         booktitle: "Space Telescopes and Instrumentation 2026: Optical, Infrared, and Millimeter Wave"
         volume: "14145"
         doi: "10.1117/12.3105590"
+      - cite_key: Morgan2026HWOArchitectures
+        entry_type: inproceedings
+        authors_html: "Morgan, R., Hu, R., <strong>Damiano, M.</strong>, Turmon, M., Savransky, D., Mamajek, E., Mennesson, B., Robinson, T. D., Tokadjian, A."
+        authors_bibtex: "Morgan, R. and Hu, R. and Damiano, M. and Turmon, M. and Savransky, D. and Mamajek, E. and Mennesson, B. and Robinson, T. D. and Tokadjian, A."
+        title: "Optimizing HWO architectures for distinguishing sub-Neptune size planets as rocky planets, water worlds, or mini-Neptunes"
+        link_url: "https://doi.org/10.1117/12.3105829"
+        link_label: "SPIE 14145"
+        display_date: "Aug 2026"
+        year: "2026"
+        month: "aug"
+        booktitle: "Space Telescopes and Instrumentation 2026: Optical, Infrared, and Millimeter Wave"
+        volume: "14145"
+        doi: "10.1117/12.3105829"
       - cite_key: Min2025CoolGaseousPlanets
         entry_type: inproceedings
         authors_html: "Min, M., Barstow, J., Mayorga, L.C., Wakeford, H., Wang, J., Hu, R., Biller, B., Caballero, J.A., Carone, L., Casewell, S., Chubb, K.L., <strong>Damiano, M.</strong>, Gandhi, S., Garcia-Munoz, A., Helling, C., Keller, F., Lowson, N., Nasedkin, E., MacDonald, R., Ruffio, J.B., Shkolnik, E., Stark, C.C."
@@ -645,6 +658,32 @@ sections:
         doi: "10.26624/PVXA1224"
         archiveprefix: "arXiv"
         eprint: "2509.16798"
+      - cite_key: Morgan2025HWONIRNUVCutoff
+        entry_type: inproceedings
+        authors_html: "Morgan, R., Turmon, M., <strong>Damiano, M.</strong>, Savransky, D., Hu, R., Mennesson, B., Mamajek, E., Tokadjian, A., Robinson, T. D."
+        authors_bibtex: "Morgan, R. and Turmon, M. and Damiano, M. and Savransky, D. and Hu, R. and Mennesson, B. and Mamajek, E. and Tokadjian, A. and Robinson, T. D."
+        title: "HWO NIR and NUV wavelength cutoff and spectra quality impacts on yield and architecture space"
+        link_url: "https://doi.org/10.1117/12.3064764"
+        link_label: "SPIE 13627"
+        display_date: "Sep 2025"
+        year: "2025"
+        month: "sep"
+        booktitle: "Techniques and Instrumentation for Detection of Exoplanets XII"
+        volume: "13627"
+        doi: "10.1117/12.3064764"
+      - cite_key: Savransky2025SchedulingConstraints
+        entry_type: inproceedings
+        authors_html: "Savransky, D., Morgan, R., Turmon, M., Tokadjian, A., <strong>Damiano, M.</strong>"
+        authors_bibtex: "Savransky, D. and Morgan, R. and Turmon, M. and Tokadjian, A. and Damiano, M."
+        title: "The effects of scheduling constraints on exoplanet imaging science yield"
+        link_url: "https://doi.org/10.1117/12.3064567"
+        link_label: "SPIE 13627"
+        display_date: "Sep 2025"
+        year: "2025"
+        month: "sep"
+        booktitle: "Techniques and Instrumentation for Detection of Exoplanets XII"
+        volume: "13627"
+        doi: "10.1117/12.3064567"
       - cite_key: Morgan2024HWOYieldSensitivities
         entry_type: inproceedings
         authors_html: "Morgan, R., Savransky, D., Turmon, M., <strong>Damiano, M.</strong>, Hu, R., Mennesson, B., Mamajek, E.E., Robinson, T.D., Tokadjian, A."
