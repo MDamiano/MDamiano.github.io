@@ -591,6 +591,20 @@ sections:
   - id: conference-proceedings-and-white-papers
     title: Conference Proceedings and White Papers
     entries:
+      - cite_key: Morgan2026HWOSpectraQualityYield
+        entry_type: inproceedings
+        authors_html: "Morgan, R., Turmon, M., <strong>Damiano, M.</strong>, Savransky, D., Arney, G., Hu, R., Mennesson, B., Mamajek, E., Tokadjian, A., Roberge, A., Robinson, T."
+        authors_bibtex: "Morgan, R. and Turmon, M. and Damiano, M. and Savransky, D. and Arney, G. and Hu, R. and Mennesson, B. and Mamajek, E. and Tokadjian, A. and Roberge, A. and Robinson, T."
+        title: "HWO NIR and NUV Spectra Quality and Wavelength Cutoff Impact on Exo-Earth Yield over a Broad Architecture Range"
+        link_url: "https://www.aspbooks.org/a/volumes/article_details/?paper_id=41346"
+        link_label: "ASP Monograph 11, 121"
+        display_date: "Nov 2026"
+        year: "2026"
+        month: "nov"
+        booktitle: "HWO25 Proceedings Part II: Mission Framework, Technology, and Broader Contributions"
+        volume: "11"
+        pages: "121"
+        doi: "10.26624/BDLX8007"
       - cite_key: Soliman2026HybridGroundSpace
         entry_type: inproceedings
         authors_html: "Soliman, A., Shaklan, S., Mather, J., Peretz, E., Gregg, C., Arya, M., <strong>Damiano, M.</strong>, Kasper, M., Nousiainen, J., Taaki, J., Christiansen, J.L., Chandra, A., Ahmed, Z., Bhundiya, H., and others"
