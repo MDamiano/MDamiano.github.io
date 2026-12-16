@@ -379,9 +379,9 @@ sections:
         doi: "10.1093/mnras/staf1526"
       - cite_key: Hu2025K218b
         entry_type: misc
-        authors_html: "Hu, R., Bello-Arufe, A., Tokadjian, A., Yang, J., <strong>Damiano, M.</strong>, Roy, P-A., Coulombe, L-P., Madhusudhan, N., Constantinou, S., Benneke, B."
-        authors_bibtex: "Hu, R. and Bello-Arufe, A. and Tokadjian, A. and Yang, J. and Damiano, M. and Roy, P.-A. and Coulombe, L.-P. and Madhusudhan, N. and Constantinou, S. and Benneke, B."
-        title: "A water-rich interior in the temperate sub-Neptune K2-18 b revealed by JWST"
+        authors_html: "Hu, R., Bello-Arufe, A., Tokadjian, A., Yang, J., <strong>Damiano, M.</strong>, Roy, P-A., Coulombe, L-P., Madhusudhan, N., Constantinou, S., Pica Ciamarra, L., Benneke, B."
+        authors_bibtex: "Hu, R. and Bello-Arufe, A. and Tokadjian, A. and Yang, J. and Damiano, M. and Roy, P.-A. and Coulombe, L.-P. and Madhusudhan, N. and Constantinou, S. and Pica Ciamarra, L. and Benneke, B."
+        title: "A water-rich envelope in the temperate sub-Neptune K2-18 b revealed by JWST"
         link_url: "https://arxiv.org/abs/2507.12622"
         link_label: "arXiv, 2507.12622"
         display_date: "Jul 2025"
