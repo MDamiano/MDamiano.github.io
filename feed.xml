@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><link href="https://mdamiano.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://mdamiano.github.io/" rel="alternate" type="text/html" /><updated>2026-12-19T16:50:06+00:00</updated><id>https://mdamiano.github.io/feed.xml</id><title type="html">Mario Damiano</title><entry><title type="html">Bayesian retrieval of exoplanet reflected-light and thermal emission spectra</title><link href="https://mdamiano.github.io/ExoReL/" rel="alternate" type="text/html" title="Bayesian retrieval of exoplanet reflected-light and thermal emission spectra" /><published>2026-01-31T00:00:00+00:00</published><updated>2026-01-31T00:00:00+00:00</updated><id>https://mdamiano.github.io/ExoReL</id><content type="html" xml:base="https://mdamiano.github.io/ExoReL/"><![CDATA[<p>ExoReL (Exoplanetary Reflected Light Retrieval) is a Bayesian retrieval
+framework for interpreting reflected-light and thermal emission spectra of directly imaged
+exoplanets. It was introduced to support high-contrast imaging missions such as
+Roman, HabEx, and LUVOIR, and to support the development of the Habitable Worlds Observatory. It retrieves atmospheric structure and cloud
+properties from reflected-light and thermal emission spectra using a physically consistent treatment
+of clouds and gas mixing ratios.</p>
+
+<p>Project repository: <a href="https://github.com/MDamiano/ExoReL">github.com/MDamiano/ExoReL</a>.</p>
+
+<h2 id="why-reflected-light-retrieval-is-difficult">Why reflected-light retrieval is difficult</h2>
+
+<p>Direct imaging gives us the planet-star contrast ratio as a function of wavelength. That
+is an extraordinarily rich observable, but it is not a direct measurement of an
+atmospheric composition. The spectrum depends on the stellar flux, the planet radius,
+orbital phase, gravity, clouds, surface reflectance, gas absorption, Rayleigh scattering,
+and the vertical pressure levels from which photons escape. Many of those quantities can
+move the spectrum in similar ways. A retrieval code is useful only if it keeps those
+degeneracies explicit rather than hiding them.</p>
+
+<p>ExoReL does that by joining a radiative-transfer forward model to Bayesian sampling. For
+each proposed atmosphere, the code computes a reflected-light or thermal-emission
+spectrum, compares it with the data, and lets nested sampling map the posterior
+probability distribution of the physical parameters. The output is not a single best
+atmosphere. It is the family of atmospheres that are statistically allowed by the
+measurement.</p>
+
+<h2 id="a-physically-linked-cloud-model">A physically linked cloud model</h2>
+
+<p>One of ExoReL’s most important design choices is that cloud structure is not treated as
+an arbitrary opacity screen. In the original reflected-light implementation, condensing
+species such as H<sub>2</sub>O and NH<sub>3</sub> are allowed to have vertically
+non-uniform volume mixing ratio profiles. A cloud deck is then constructed from that
+profile using a cloud-top pressure, cloud extension, and condensation ratio. This makes
+the retrieved cloud chemically meaningful: a water cloud is linked to the retrieved
+water profile, an ammonia cloud to the ammonia profile, and so on.</p>
+
+<p>That coupling matters because reflected-light photons often do not probe the deep
+atmosphere directly. If a cloud truncates the observable column, a retrieval that treats
+the cloud independently of chemistry may fit the spectrum while losing the physical
+connection to the gas reservoir below it. ExoReL was built to keep that connection in
+the inference.</p>
+
+<figure>
+  <img src="/assets/images/exorel/cloud-vmr-parameterization.png" alt="Schematic of the ExoReL molecular VMR and cloud parameterization" />
+  <figcaption>Clouds are tied to the vertical abundance profile of the condensing molecule. The same retrieval parameters that describe the gas profile also determine where the cloud forms and how extended it is.</figcaption>
+</figure>
+
+<h2 id="from-spectra-to-posteriors">From spectra to posteriors</h2>
+
+<p>The first diagnostic is the spectral fit. ExoReL compares the measured contrast ratio
+with the ensemble of forward models sampled by the retrieval. The best-fit model is only
+the center of the story; the shaded credible regions show how much model freedom remains
+after the data have been used.</p>
+
+<figure>
+  <img src="/assets/images/exorel/nest-spectrum-sol0.png" alt="Example ExoReL retrieval spectrum showing data, best fit, and credible intervals" />
+  <figcaption>Example retrieved spectrum for an Earth-like reflected-light case. The posterior predictive envelope shows the wavelength regions where the data strongly constrain the model and where degeneracies remain.</figcaption>
+</figure>
+
+<p>The molecular contribution plot asks a different question: which opacity sources shape
+which parts of the spectrum? In reflected light, the visible and near-infrared bands are
+not interchangeable. O<sub>3</sub>, O<sub>2</sub>, H<sub>2</sub>O, CH<sub>4</sub>,
+CO<sub>2</sub>, clouds, and surface reflection all leave signatures in different
+wavelength regions. This is why ExoReL has been used not only to interpret spectra, but
+also to test observing strategies for Roman-like, HabEx-like, LUVOIR-like, and Habitable
+Worlds Observatory concepts.</p>
+
+<figure>
+  <img src="/assets/images/exorel/nest-mol-contribution-sol0.png" alt="Molecular contribution plot for an ExoReL reflected-light retrieval" />
+  <figcaption>Molecular and cloud contribution plot. ExoReL can identify which gases and continuum sources control each spectral feature, which is essential for interpreting detections and non-detections.</figcaption>
+</figure>
+
+<h2 id="atmospheric-structure-not-just-abundances">Atmospheric structure, not just abundances</h2>
+
+<p>A retrieval of a directly imaged planet must recover more than a list of molecular
+abundances. The vertical location of the absorbing gas, the pressure of the scattering
+cloud, and the surface pressure all affect the observed contrast. ExoReL reports these
+quantities in pressure space, where the radiative-transfer problem is physically posed.</p>
+
+<figure>
+  <img src="/assets/images/exorel/nest-chemistry-sol0.png" alt="Retrieved molecular abundance profiles as a function of pressure" />
+  <figcaption>Retrieved vertical abundance profiles. The dashed H<sub>2</sub>O cloud boundaries and surface pressure show how the observable atmosphere is partitioned between gas, cloud, and surface.</figcaption>
+</figure>
+
+<p>For terrestrial planets, ExoReL can also retrieve a wavelength-dependent surface albedo.
+This is important because a rocky planet’s reflected spectrum is not produced by the
+atmosphere alone. The surface can brighten or dim broad wavelength intervals, alter the
+apparent depth of gas bands, and produce false confidence if it is forced into an
+over-simple form. A flexible surface model lets the retrieval separate atmospheric
+absorption from continuum reflectance as far as the data allow.</p>
+
+<figure>
+  <img src="/assets/images/exorel/nest-surface-albedo-sol0.png" alt="Retrieved piecewise surface albedo model from ExoReL" />
+  <figcaption>Example surface-albedo retrieval. ExoReL can fit a piecewise-reflective surface while simultaneously retrieving atmospheric composition and cloud properties.</figcaption>
+</figure>
+
+<p>Planetary bulk properties enter the problem as well. Radius sets the planet-star contrast
+normalization, mass affects gravity and atmospheric scale height, and both influence the
+physical interpretation of the retrieved atmosphere. ExoReL’s outputs can therefore be
+placed against mass-radius composition curves to check whether the inferred planet is
+consistent with a rocky, water-rich, or volatile-dominated interior.</p>
+
+<figure>
+  <img src="/assets/images/exorel/nest-mass-radius-sol0.png" alt="Retrieved planet mass and radius compared with composition curves" />
+  <figcaption>Retrieved mass-radius context for an Earth-like case. Atmospheric retrieval and planetary characterization are coupled because gravity and radius affect the reflected-light spectrum.</figcaption>
+</figure>
+
+<h2 id="reading-the-posterior">Reading the posterior</h2>
+
+<p>The posterior distributions are the heart of the retrieval. They show what the data know,
+what the priors still control, and which parameters are correlated. Some quantities may
+be sharply constrained, such as surface-albedo breaks or strong molecular features.
+Others may remain bounded only from one side. That information is scientifically useful:
+it tells us whether a spectrum supports a reliable detection, a meaningful upper limit, or
+a family of degenerate atmospheric scenarios.</p>
+
+<figure>
+  <img src="/assets/images/exorel/earth-nest-1d-posteriors.png" alt="One-dimensional posterior distributions from an ExoReL nested-sampling retrieval" />
+  <figcaption>One-dimensional marginal posteriors from a nested-sampling run. Red vertical lines mark the input or reference values, while the posterior shapes show the actual information content of the spectrum.</figcaption>
+</figure>
+
+<p>This is the central reason ExoReL is useful for mission design. In reflected-light
+spectroscopy, adding a second wavelength band, observing a second orbital phase, or
+extending into the near-UV can change the answer qualitatively. Previous ExoReL studies
+showed that limited wavelength coverage can admit plausible but wrong cloud-gas
+solutions, while additional bands or phases can break those degeneracies. For terrestrial
+planets, the same framework has been used to ask which combinations of O<sub>2</sub>,
+O<sub>3</sub>, H<sub>2</sub>O, CO<sub>2</sub>, CH<sub>4</sub>, CO, N<sub>2</sub>O, cloud
+structure, mass, radius, and surface reflectance are recoverable from future direct
+imaging spectra.</p>
+
+<h2 id="what-the-code-provides">What the code provides</h2>
+
+<p>The public ExoReL repository includes tools to generate reflected-light and
+thermal-emission spectra, create synthetic datasets with noise and error bars, run
+MultiNest-based Bayesian retrievals, and automatically produce the standard diagnostic
+plots shown above. The code is therefore useful both as a retrieval engine and as a
+simulation laboratory: it can analyze a measured spectrum, test whether a planned
+observation can recover a target molecule, and expose the wavelength ranges where the
+physics is underconstrained.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li>Damiano, M., Hu, R. (2020). “<a href="https://doi.org/10.3847/1538-3881/ab79a5">ExoReL<sup>R</sup>: a Bayesian inverse retrieval framework for exoplanetary reflected light spectra</a>.” AJ, 159, 175.</li>
+  <li>Damiano, M., Hu, R., Hildebrandt, S. R. (2020). “<a href="https://iopscience.iop.org/article/10.3847/1538-3881/abb76a/">Multi-orbital-phase and multi-band characterization of exoplanetary atmospheres with reflected light spectra</a>.” AJ, 160, 206.</li>
+  <li>Damiano, M., Hu, R. (2021). “<a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac224d">Reflected spectroscopy of small exoplanets I: determining the atmospheric composition of sub-Neptunes planets</a>.” AJ, 162, 200.</li>
+  <li>Damiano, M., Hu, R. (2022). “<a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac6b97">Reflected spectroscopy of small exoplanets II: characterization of terrestrial exoplanets</a>.” AJ, 163, 299.</li>
+  <li>Damiano, M., Hu, R., Mennesson, B. (2023). “<a href="https://iopscience.iop.org/article/10.3847/1538-3881/acefd3">Reflected spectroscopy of small exoplanets III: probing the UV band to measure biosignature gasses</a>.” AJ, 166, 157.</li>
+  <li>Damiano, M., Burr, Z., Hu, R., Burt, J., Kataria, T. (2025). “<a href="https://iopscience.iop.org/article/10.3847/1538-3881/ada610">Effects of planetary mass uncertainties on the interpretation of the reflectance spectra of Earth-like exoplanets</a>.” AJ, 169, 97.</li>
+  <li>Burr, Z., Damiano, M., Kofman, V., Hu, R., Villanueva, G. L. (2026). “<a href="https://doi.org/10.3847/1538-4357/ae563d">Retrieving the Red Edge on Earth-like Planets with Heterogeneous Clouds and Surfaces</a>.” ApJ, 1001, 222.</li>
+</ol>]]></content><author><name>Mario Damiano</name></author><category term="project" /><summary type="html"><![CDATA[Bayesian retrieval framework for reflected-light spectroscopy of exoplanet atmospheres.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://mdamiano.github.io/assets/images/ExoReL.png" /><media:content medium="image" url="https://mdamiano.github.io/assets/images/ExoReL.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Bayesian retrieval of exoplanetary transmission spectra</title><link href="https://mdamiano.github.io/ExoTR/" rel="alternate" type="text/html" title="Bayesian retrieval of exoplanetary transmission spectra" /><published>2026-01-30T00:00:00+00:00</published><updated>2026-01-30T00:00:00+00:00</updated><id>https://mdamiano.github.io/ExoTR</id><content type="html" xml:base="https://mdamiano.github.io/ExoTR/"><![CDATA[<p>ExoTR (Exoplanetary Transmission Retrieval) is an open-source Bayesian atmospheric
+retrieval framework for interpreting exoplanet transmission spectra. It combines a
+forward model of planetary atmospheres with Bayesian inference to estimate
+atmospheric properties from observed spectra and constrain the atmosphere’s
+composition and structure.</p>
+
+<p>Project repository: <a href="https://github.com/MDamiano/ExoTR">github.com/MDamiano/ExoTR</a>.</p>
+
+<h2 id="reference">Reference</h2>
+<ol>
+  <li>Damiano, M., et al. (2024). “LHS 1140 b is a potentially habitable water world” ApJL, 968, L22.</li>
+</ol>]]></content><author><name>Mario Damiano</name></author><category term="project" /><summary type="html"><![CDATA[Open-source Bayesian retrieval framework for exoplanetary transmission spectra.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://mdamiano.github.io/assets/images/ExoTR.jpg" /><media:content medium="image" url="https://mdamiano.github.io/assets/images/ExoTR.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
