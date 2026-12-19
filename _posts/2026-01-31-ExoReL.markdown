@@ -2,8 +2,8 @@
 title: Bayesian retrieval of exoplanet reflected-light and thermal emission spectra
 layout: post
 titleImageMaxHeight: "300px; display: block; margin: 0 auto"
-image: https://raw.githubusercontent.com/MDamiano/ExoReL/refs/heads/main/ExoReL_logo.png
-projectImage: https://raw.githubusercontent.com/MDamiano/ExoReL/refs/heads/main/ExoReL_logo.png
+image: /assets/images/ExoReL.png
+projectImage: /assets/images/ExoReL.png
 projectImageAlt: ExoReL logo
 projectTitle: Bayesian retrieval of exoplanet reflected-light and thermal emission spectra
 headerImage: true
@@ -129,7 +129,7 @@ The posterior distributions are the heart of the retrieval. They show what the d
 what the priors still control, and which parameters are correlated. Some quantities may
 be sharply constrained, such as surface-albedo breaks or strong molecular features.
 Others may remain bounded only from one side. That information is scientifically useful:
-it tells us whether a spectrum supports a robust detection, a meaningful upper limit, or
+it tells us whether a spectrum supports a reliable detection, a meaningful upper limit, or
 a family of degenerate atmospheric scenarios.
 
 <figure>

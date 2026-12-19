@@ -1,0 +1,130 @@
+/* Hallmark · About Me · Long Document · Direct light · colour portrait · still */
+.biography > header,
+.biography > section {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  align-items: start;
+  gap: var(--space-lg) var(--gap-columns);
+  padding-bottom: var(--bio-space, var(--space-2xl));
+}
+.biography > section {
+  padding-top: var(--bio-space, var(--space-2xl));
+  border-top: var(--dark-rule);
+}
+.biography > section:last-child {
+  padding-bottom: 0;
+}
+.biography .bio-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.biography picture {
+  width: min(100%, var(--portrait));
+}
+.biography img {
+  border-radius:var(--radius-card);
+  width: 100%;
+  height: auto;
+}
+.biography .lead {
+  font-size: var(--text-title);
+  line-height: 1.35;
+  margin-bottom: var(--space-lg);
+}
+.biography .bio-text p + p {
+  margin-top: var(--space-md);
+}
+.biography ul,
+.biography ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.biography li {
+  text-wrap: pretty;
+}
+.biography .bio-list > li + li {
+  border-top: var(--rule);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+}
+.biography .bio-records > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-sm) var(--gap-columns);
+}
+.biography .bio-records:not(.bio-timeline) > li + li {
+  border-top: var(--rule);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+}
+.biography .bio-records p:not(.bio-dates) {
+  grid-column: 1 / -1;
+}
+.biography .bio-dates {
+  grid-area: 1 / 2;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.biography strong {
+  font-weight: 600;
+}
+.biography .bio-timeline {
+  margin-inline-start: var(--space-2xs);
+  padding-inline-start: var(--space-lg);
+  border-inline-start: var(--dark-rule);
+}
+.biography .bio-timeline li {
+  position: relative;
+  row-gap: var(--space-xs);
+}
+.biography .bio-timeline li + li {
+  margin-top: var(--space-xl);
+}
+.biography .bio-timeline li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--space-lg));
+  top: .7em;
+  width: var(--space-sm);
+  border-top: 2px solid var(--color-accent);
+}
+.biography .bio-supervisors {
+  font-size: var(--text-md);
+  color: var(--color-muted);
+}
+.biography .bio-list strong {
+  color: var(--color-ink);
+  font-size: var(--text-lead);
+}
+@media (max-width: 62rem) {
+  .biography > header,
+  .biography > section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    --bio-space: var(--space-xl);
+  }
+  .biography .bio-records > li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-xs);
+  }
+  .biography .bio-dates {
+    grid-area: 2 / 1;
+  }
+}
+@media (max-width: 45rem) {
+  .biography > header,
+  .biography > section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .biography .bio-identity {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: var(--gap-columns);
+  }
+  .biography picture {
+    justify-self: end;
+  }
+}

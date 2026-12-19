@@ -5,11 +5,11 @@
 
 <section class="author{% if site.disqus == false %} no-disqus{% endif %}">
     <div class="toleft">
-        <img class="selfie" src="{% if author.external-image == true %}{{ author.picture }}{% else %}{{ author.picture | relative_url }}{% endif %}" alt="{{ author.name }}">
+        <picture>{% unless author.external-image %}<source srcset="{{ '/assets/images/portrait.webp' | relative_url }}" type="image/webp">{% endunless %}<img class="selfie" src="{% if author.external-image == true %}{{ author.picture }}{% else %}{{ author.picture | relative_url }}{% endif %}" alt="{{ author.name }}"></picture>
     </div>
 
     <div class="toright">
-        <h4 class="name">{{ author.name }}</h4>
+        <h3 class="name">{{ author.name }}</h3>
         <p class="bio">{{ author.bio }}</p>
 
         <div class="share">
@@ -31,7 +31,7 @@
             </a> -->
 
             <a class="linkedin" href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ page_absolute_url }}&amp;title={{ page.title }}&amp;summary={{ page.description }}&amp;source={{ '/' | absolute_url }}" target="_blank" rel="noopener noreferrer">
-                <svg class="icon icon-linkedin"><use xlink:href="#icon-linkedin"></use></svg><span class="icon-linkedin">Share</span>
+                <svg aria-hidden="true" class="icon icon-linkedin"><use xlink:href="#icon-linkedin"></use></svg><span class="icon-linkedin">Share</span>
             </a>
 
             <!-- <a class="reddit" href="https://reddit.com/submit?url={{ page_absolute_url }}&amp;title={{ page.title }}" target="_blank" rel="noopener noreferrer">

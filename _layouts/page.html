@@ -3,6 +3,8 @@ layout: default
 ---
 {% include header.html %}
 
+<main id="main" class="{% if page.title == 'Home' %}front{% elsif page.projects %}document{% else %}inside{% endif %}">
 {{content}}
+</main>
 
 {% include footer.html %}

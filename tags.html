@@ -2,8 +2,10 @@
 layout: page
 title: Tags
 ---
+{% include horizon.html %}
 <section class="list">
-    <h1 class="title">Tags</h1>
+    {% if site.tags.size == 0 %}<p class="lead">No tagged posts yet.</p>
+    <div class="actions"><a class="primary" href="{{ '/projects/' | relative_url }}">Explore projects</a><a href="{{ '/publications/' | relative_url }}">Publications</a></div>{% endif %}
 
     {% assign tags_list = site.tags %}
 
@@ -20,7 +22,7 @@ title: Tags
     {% assign tags_list = nil %}
 </section>
 
-<hr>
+{% if site.tags.size > 0 %}<hr>{% endif %}
 
 <section class="tag-list">
     {% for tag in site.tags  %}

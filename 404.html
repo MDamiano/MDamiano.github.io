@@ -1,14 +1,15 @@
 ---
-layout: default
-permalink: /404.html 
+layout: page
+title: Page not found
+permalink: /404.html
 ---
 
-<section class="lost-container">
-  <h1>Uh oh!</h1>
-  <div class="link">
-    <img class="selfie" alt="{{ site.name }}" src="{{ '/assets/images/error.gif' | relative_url }}" />
+{% include horizon.html heading="Page not found" compact=true %}
+<div class="missing">
+  <div><p class="lead">The page you’re looking for isn’t here.</p>
+    <div class="actions"><a class="primary" href="{{ '/' | relative_url }}">Take me home!</a><a href="{{ '/publications/' | relative_url }}">Publications</a></div>
   </div>
-  <br />
-  <br />
-  <a href="{{ '/' | relative_url }}">Take me home!</a>
-</section>
+  <div class="link">
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="{{ '/assets/images/error-still.png' | relative_url }}"><img class="selfie" alt="{{ site.name }}" src="{{ '/assets/images/error.gif' | relative_url }}" /></picture>
+  </div>
+</div>

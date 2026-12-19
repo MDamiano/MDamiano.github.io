@@ -1,0 +1,171 @@
+/* Hallmark · shape: Index-First · genre: atmospheric · theme: custom · redesign: full · hero: Settled · signature: numbered papers with a citation column · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R4 V4 · weakest: H, lead with each title so long author lists do not bury the research. */
+.bibliography {
+  font-variant-numeric: tabular-nums;
+}
+
+.bibliography .bibliography__stats {
+  margin-block: var(--space-md) var(--space-lg);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+.bibliography .bibliography__stats span {
+  display: inline-block;
+}
+
+.bibliography .external-databases,
+.bibliography .external-databases__list,
+.bibliography .external-databases__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-lg);
+}
+
+.bibliography .external-databases {
+  border-block: var(--rule);
+  padding-block: var(--space-sm);
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+}
+
+.bibliography .external-databases strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.bibliography .external-databases__item {
+  flex-wrap: nowrap;
+  text-decoration: none;
+  gap: var(--space-xs);
+  min-height: calc(2 * var(--space-lg));
+}
+
+.bibliography .external-databases__item img {
+  flex: none;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  border-radius: var(--space-2xs);
+  object-fit: contain;
+}
+
+.bibliography .bibliography__section {
+  margin-top: var(--space-2xl);
+}
+
+.bibliography h2 {
+  max-width: none;
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--dark-rule);
+}
+
+.bibliography ol {
+  margin: 0;
+  padding-inline-start: var(--space-xl);
+}
+
+.bibliography li {
+  padding-block: var(--space-lg);
+  padding-inline-start: var(--space-md);
+}
+
+.bibliography li + li {
+  border-top: var(--rule);
+}
+
+.bibliography li::marker {
+  color: var(--color-muted);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.bibliography .bibliography__row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: var(--gap-columns);
+}
+
+.bibliography h3 {
+  max-width: none;
+  text-wrap: balance;
+  line-height: 1.25;
+}
+
+.bibliography .bibliography__authors {
+  max-width: 54ch;
+  margin-top: var(--space-xs);
+  color: var(--color-ink-2);
+  font-size: var(--text-md);
+}
+
+.bibliography .bibliography__references {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs) var(--space-md);
+  text-align: end;
+  font-size: var(--text-md);
+  color: var(--color-muted);
+}
+
+.bibliography .bibliography__references a:not(:active) {
+  color: var(--color-accent);
+}
+
+@media (max-width: 45rem) {
+  .bibliography .bibliography__stats {
+    font-size: var(--text-md);
+  }
+
+  .bibliography .external-databases {
+    display: block;
+    padding-top: var(--space-md);
+  }
+
+  .bibliography .external-databases__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs) var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+
+  @media (max-width: 26rem) {
+    .bibliography .external-databases__list { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .bibliography .bibliography__section {
+    margin-top: var(--space-xl);
+  }
+
+  .bibliography ol {
+    padding-inline-start: var(--space-lg);
+  }
+
+  .bibliography li {
+    padding-inline-start: var(--space-xs);
+  }
+
+  .bibliography li::marker {
+    font-size: var(--text-sm);
+  }
+
+  .bibliography .bibliography__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .bibliography .bibliography__references {
+    flex-flow: row wrap;
+    align-items: center;
+    row-gap: 0;
+    text-align: start;
+    font-size: var(--text-sm);
+  }
+
+  .bibliography .bibliography__references a {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(2 * var(--space-lg));
+  }
+}

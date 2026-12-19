@@ -3,79 +3,83 @@ title: About Me
 layout: page
 ---
 
-<h2>About Me</h2>
-<p>Mario Damiano obtained his BSc in physics and MSc degree in astrophysics at the University of Palermo in Italy (UNIPA). Since then, Mario has been studying the atmospheric characteristics of extrasolar planets.</p>
-
-<p>Mario received his Ph.D. at the University College London (UCL). During his Ph.D. he worked on the analysis of data taken from space satellites (e.g., Hubble Space Telescope) and ground facilities (e.g., Very Large Telescope). The Ph.D. was funded by the European Research Council (ERC) and the National Institute of Astrophysics (INAF).</p>
-
-<p>Since 2018, he is employed at the Jet Propulsion Laboratory (NASA/JPL). Mario performs data analysis (of HST and JWST observations) to study and to interpret the spectroscopic characteristics of exoplanetary atmospheres to unveil atmospheric composition and dynamics of these alien worlds. In particular, he focuses on the development of Bayesian retrieval frameworks that can extract information from exoplanetary reflected light spectra. Mario is also an enthusiast of deep learning and AI, and he is exploring the possibilities of implementing such powerful algorithms into his research.</p>
-
-<h2>Research interests</h2>
-<ul class="skill-list">
-	<li>Characterization of exoplanetary atmospheres.</li>
-	<li>Spectroscopic data interpretation from observations gathered via space- and ground-based facilities.</li>
-	<li>Implementation of inverse information extraction techniques via Bayesian statistics.</li>
-	<li>Automation of data evaluation processes leveraging Machine Learning (ML) algorithms.</li>
-    <li>Formulation of comprehensive pipelines for streamlined data analysis.</li>
-    <li>Technical and scientific interpretation of data patterns and model predictions.</li>
-</ul>
-
-<h2>Professional experience</h2>
-<ul class="skill-list">
-    <li><strong>Research Scientist & Data Scientist</strong>, NASA / Jet Propulsion Laboratory – California Institute of Technology. CA, United States. October 2022 - today.</li>
-	<li><strong>JPL Postdoctoral Fellow</strong>, NASA / Jet Propulsion Laboratory – California Institute of Technology. CA, United States. November 2018 - October 2022.</li>
-	<li><strong>Research Associate</strong>, National Institute of Astrophysics Palermo Observatory (INAF-OAPa). Palermo, Italy. December 2015 - December 2020.</li>
-</ul>
-
-<h2>Education</h2>
-<ul class="skill-list">
-	<li><p>PhD in Astronomy 
-<br />December 2015 – January 2019
-<br />Department of Physics and Astronomy, University College London, United Kingdom.
-<br />Thesis title: <i>"From space to ground: planetary atmospheres revealed through a machine learning approach"</i>.
-<br />Subjects: Transmission spectroscopy of exoplanets with the HST/WFC3 camera, data analysis, atmospheric retrievals, 
-high-resolution spectral data analysis, machine learning, spectroscopy.
-<br />Supervisors: Prof. Giovanna Tinetti, Dr. Giuseppina Micela, and Dr. Ingo P. Waldmann.</p></li>
-	<li><p>MSc in Physics
-<br />December 2013 – October 2015 
-<br />Department of Physics and Chemistry, University of Palermo, Italy.
-<br />Thesis title: <i>"Exoplanetary atmospheres: simulation of high-resolution spectra for the iLocator and the HIRES instruments"</i>.
-<br />Subjects: Transit modelling, simulating high-resolution spectral observations, data analysis and atmospheric characterization. 
-<br />Supervisors: Prof. Giovanni Peres and Dr. Giuseppina Micela.</p></li>
-    <li><p>BSc in Physics Science
-<br />November 2010 – December 2013
-<br />Department of Physics and Chemistry, University of Palermo, Italy.
-<br />Thesis title: <i>"Exoplanets and stellar activity in the IR-band"</i>.
-<br />Subjects: Transit modelling, stellar activity, effects of stellar activity to the planetary transits. 
-<br />Supervisors: Prof. Giovanni Peres and Dr. Giuseppina Micela.</p></li>
-</ul>
-
-<h2>Grants and Fellowships</h2>
-<ul class="skill-list">
-<li>Multiple awarded STScI grants for HST and JWST observations, 2020-present.</li>
-<li>Jet Propulsion Laboratory (JPL/Caltech) Postdoctoral Fellowship, November 2018.</li>
-<li>ERC-INAF PhD studentship, December 2015.</li>
-</ul>
-
-<h2>Awards and Honors</h2>
-<ul class="skill-list">
-<li>"JPL Voyager Bonus Awards", two in 2024 and one in 2025.</li>
-<li><i>"Tessera Preziosa del mosaico di Palermo"</i>, recognition for outstanding citizens of Palermo, September 2018.</li>
-</ul>
-
-<h2>Skills</h2>
-  <ul>
-  <li>Languages
-    <ul>
-      <li>Italian (native)</li>
-      <li>English (proficient)</li>
+{% include horizon.html heading="About Me" %}
+<article class="biography">
+  <header>
+    <div class="bio-identity">
+      <picture>
+        <source type="image/webp" srcset="{{ '/assets/images/portrait.webp' | relative_url }}">
+        <img width="1080" height="1080" fetchpriority="high" src="{{ site.picture | relative_url }}" alt="{{ site.name }}">
+      </picture>
+      <div class="actions"><a class="primary" href="{{ site.resume-url | relative_url }}" download>Download CV</a></div>
+    </div>
+    <div class="bio-text">
+      <p class="lead">I am an astrophysicist and Research Data Scientist at NASA’s Jet Propulsion Laboratory, California Institute of Technology. My research focuses on understanding the atmospheres of planets beyond our Solar System, with particular interest in temperate and potentially habitable worlds.</p>
+      <p>Much of my work revolves around a fundamental question: how much can we learn about a distant planet from the light we receive from it? I develop atmospheric models and Bayesian retrieval frameworks to investigate the composition, thermal structure, and cloud properties of exoplanetary atmospheres through reflection, thermal emission, and transmission spectroscopy.</p>
+      <p>I am particularly interested in the search for potential biosignatures and the physical and chemical conditions under which we can interpret them. Part of this research involves investigating the observational capabilities of future space telescopes, including the Habitable Worlds Observatory, and how their design will influence our ability to characterize Earth-like planets.</p>
+      <p>Alongside my work in astrophysics, I develop machine learning methods for scientific applications. These include molecular detection algorithms, neural network emulators of radiative transfer models, and techniques to accelerate Bayesian inference.</p>
+      <p>My academic journey began in Palermo, Italy, where I studied physics at the University of Palermo. I subsequently moved to London to pursue a Ph.D. in Astronomy at University College London, working on exoplanet spectroscopy and machine learning using observations from space- and ground-based telescopes. In 2018, I joined JPL as a Postdoctoral Fellow, before transitioning to my current position in 2022.</p>
+    </div>
+  </header>
+  <section>
+    <h2>Professional Experience</h2>
+    <ol class="bio-records bio-timeline" role="list">
+      <li>
+        <h3>Research Data Scientist</h3>
+        <p class="bio-dates">October 2022 to present</p>
+        <p>NASA Jet Propulsion Laboratory, California Institute of Technology</p>
+      </li>
+      <li>
+        <h3>JPL Postdoctoral Fellow</h3>
+        <p class="bio-dates">November 2018 to October 2022</p>
+        <p>NASA Jet Propulsion Laboratory, California Institute of Technology</p>
+      </li>
+      <li>
+        <h3>Research Associate</h3>
+        <p class="bio-dates">December 2015 to December 2020</p>
+        <p>Palermo Astronomical Observatory, National Institute for Astrophysics (INAF), Italy</p>
+      </li>
+    </ol>
+  </section>
+  <section>
+    <h2>Education</h2>
+    <ul class="bio-records" role="list">
+      <li>
+        <h3>PhD in Astronomy</h3>
+        <p class="bio-dates">December 2015 to January 2019</p>
+        <p>Department of Physics and Astronomy, University College London, United Kingdom</p>
+        <p><strong>Thesis:</strong> <i>From space to ground: planetary atmospheres revealed through a machine learning approach</i></p>
+        <p class="bio-supervisors"><strong>Supervisors:</strong> Prof. Giovanna Tinetti, Dr. Giuseppina Micela, and Dr. Ingo P. Waldmann.</p>
+      </li>
+      <li>
+        <h3>MSc in Physics</h3>
+        <p class="bio-dates">December 2013 to October 2015</p>
+        <p>Department of Physics and Chemistry, University of Palermo, Italy</p>
+        <p><strong>Thesis:</strong> <i>Exoplanetary atmospheres: simulation of high-resolution spectra for the iLocator and the HIRES instruments</i></p>
+        <p class="bio-supervisors"><strong>Supervisors:</strong> Prof. Giovanni Peres and Dr. Giuseppina Micela.</p>
+      </li>
+      <li>
+        <h3>BSc in Physics Science</h3>
+        <p class="bio-dates">November 2010 to December 2013</p>
+        <p>Department of Physics and Chemistry, University of Palermo, Italy</p>
+        <p><strong>Thesis:</strong> <i>Exoplanets and stellar activity in the IR-band</i></p>
+        <p class="bio-supervisors"><strong>Supervisors:</strong> Prof. Giovanni Peres and Dr. Giuseppina Micela.</p>
+      </li>
     </ul>
-  </li>
-  <li>Computing
-    <ul>
-      <li>Operating systems: Mac OS (excellent), Linux (excellent), Windows (excellent).</li>
-      <li>Programming: Python (excellent, including the most important libraries for data analysis and machine learning), Matlab (basic), C (basic).</li>
-      <li>Other: LaTeX (excellent), Apple softwares (excellent), Microsoft Office (excellent).</li>
+  </section>
+  <section>
+    <h2>Grants and Fellowships</h2>
+    <ul class="bio-list" role="list">
+      <li>Space Telescope Science Institute (STScI) grants for HST and JWST observations, 2020 to present.</li>
+      <li>Jet Propulsion Laboratory (JPL/Caltech) Postdoctoral Fellowship, November 2018.</li>
+      <li>ERC-INAF PhD studentship, December 2015.</li>
     </ul>
-  </li>
-</ul>
+  </section>
+  <section>
+    <h2>Awards and Honors</h2>
+    <ul class="bio-list" role="list">
+      <li><strong>Multiple JPL Voyager Bonus Awards</strong></li>
+      <li><strong lang="it">Tessera Preziosa del mosaico di Palermo</strong><br>Recognition for outstanding citizens of Palermo, September 2018.</li>
+    </ul>
+  </section>
+</article>

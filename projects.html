@@ -2,18 +2,5 @@
 layout: page
 title: Projects
 ---
-<section class="list">
-    {% for post in site.posts %}
-        {% if post.projects %}
-            <div class="item {% if post.star %}star{% endif %}">
-                <a class="url" href="{% if post.externalLink %}{{ post.externalLink }}{% else %}{{ post.url | relative_url }}{% endif %}">
-                    {% assign project_image = post.projectImage | default: post.image %}
-                    {% if project_image %}
-                        <img class="project-image" src="{{ project_image }}" alt="{{ post.projectImageAlt | default: post.title }}">
-                    {% endif %}
-                    <h3 class="title">{{ post.projectTitle | default: post.title }}</h3>
-                </a>
-            </div>
-        {% endif %}
-    {% endfor %}
-</section>
+{% include horizon.html description="ExoReL studies light reflected or emitted by a planet. ExoTR studies starlight that passes through its atmosphere during a transit." %}
+{% include retrievals.html level=2 %}

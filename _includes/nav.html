@@ -1,14 +1,10 @@
-<nav class="{% if page.title == "Home" %}nav-home{% else %}nav{% endif %}">
+<nav class="nav" aria-label="Main">
     <ul class="list">
-        {% if page.title != "Home" %}
-            <li class="item">
-                <a class="link" href="{{ '/' | relative_url }}">Home</a>
-            </li>
-        {% endif %}
+
 
         {% if site.about == true %}
             <li class="item">
-                <a class="link" href="{{ '/about' | relative_url }}">About</a>
+                <a class="link" href="{{ '/about' | relative_url }}"{% if page.title == 'About Me' %} aria-current="page"{% endif %}>About</a>
             </li>
         {% endif %}
 
@@ -20,7 +16,7 @@
 
         {% if site.projects == true %}
             <li class="item">
-                <a class="link" href="{{ '/projects' | relative_url }}">Projects</a>
+                <a class="link" href="{{ '/projects' | relative_url }}"{% if page.title == 'Projects' or page.projects %} aria-current="page"{% endif %}>Projects</a>
             </li>
         {% endif %}
 
@@ -32,14 +28,9 @@
 
         {% if site.publications == true %}
             <li class="item">
-                <a class="link" href="{{ '/publications' | relative_url }}">Publications</a>
+                <a class="link" href="{{ '/publications' | relative_url }}"{% if page.url contains 'publications' %} aria-current="page"{% endif %}>Publications</a>
             </li>
         {% endif %}
 
-        {% if site.presentations == true %}
-            <li class="item">
-                <a class="link" href="{{ '/presentations' | relative_url }}">Presentations</a>
-            </li>
-        {% endif %}
     </ul>
 </nav>

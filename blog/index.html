@@ -4,9 +4,12 @@
 layout: page
 title: Blog
 ---
+{% include horizon.html %}
 <section class="list">
-	{% if site.posts.size == 0 %}
-		<p class="text-center">Nothing published yet!</p>
+	{% assign articles = site.posts | where: 'category', 'blog' %}
+    {% if articles.size == 0 %}
+		<p class="lead">No posts yet.</p>
+        <div class="actions"><a class="primary" href="{{ '/projects/' | relative_url }}">Explore projects</a><a href="{{ '/publications/' | relative_url }}">Publications</a></div>
 	{% elsif site.paginate %}
 		{% for post in paginator.posts %}
 			{% if post.category == 'blog' %}

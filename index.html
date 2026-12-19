@@ -2,3 +2,67 @@
 layout: page
 title: Home
 ---
+
+<section class="hero" aria-label="Exoplanet spectroscopy">
+  <div class="world" aria-hidden="true"><div class="light"></div><div class="heat"></div></div>
+  <div class="intro">
+    <h1>{{ site.name }}</h1>
+    <p class="lead">I study exoplanet atmospheres by interpreting spectra of reflected starlight and thermal emission through Bayesian retrieval processes.</p>
+    <div class="actions"><a class="primary" href="{{ '/publications' | relative_url }}">View publications</a><a download class="secondary" href="{{ site.resume-url | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download CV</a></div>
+  </div>
+  <div class="instrument">
+    {% include light-mode.html %}
+    <figure class="profile visible">
+      <span class="trace" role="group" aria-label="ExoReL reflected planet-to-star contrast from 0.2 to 2.0 micrometers, spanning the near ultraviolet, visible and near infrared.">{% include bands-reflection.html %}</span>
+      {% include axis-reflection.html %}
+      <figcaption>Wavelength (µm) <a href="#thermal-model">ExoReL spectra</a></figcaption>
+    </figure>
+    <figure class="profile infrared">
+      <span class="trace" role="group" aria-label="ExoReL thermal flux density from 5 to 20 micrometers, with absorption near 9.6 and 15 micrometers.">{% include bands-emission.html %}</span>
+      {% include axis-emission.html %}
+      <figcaption>Wavelength (µm) <a href="#thermal-model">ExoReL spectra</a></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="research">
+  <div class="identity"><a class="portrait" href="{{ '/about' | relative_url }}" aria-label="About {{ site.name }}"><picture><source type="image/webp" srcset="{{ '/assets/images/portrait.webp' | relative_url }}"><img width="1080" height="1080" fetchpriority="high" src="{{ site.picture | relative_url }}" alt="{{ site.name }}"></picture></a><h2>Research Data Scientist at <span style="white-space:nowrap">NASA / Jet</span> Propulsion <span style="white-space:nowrap">Laboratory -</span> California Institute of Technology (NASA/JPL - Caltech)</h2><a href="{{ '/about' | relative_url }}">About Mario Damiano</a></div>
+  <div class="questions">
+    <h3>Atmospheric Characterization of Temperate Planets</h3>
+    <p>I use ExoReL to study atmospheric composition and temperature through reflection and thermal emission spectroscopy. With ExoTR, I analyze transmission spectra to identify gases that absorb starlight as a planet passes in front of its star.</p>
+    <h3>Habitability and Biosignatures</h3>
+    <p>I study potential biosignatures in the atmospheres of rocky planets and how a planet’s environment shapes our interpretation of those signals. I also assess which biosignatures the Habitable Worlds Observatory could detect in reflected light.</p>
+    <h3>Machine Learning for Exoplanet Spectroscopy</h3>
+    <p>I develop and deploy machine learning tools to detect molecules in exoplanet spectra. To speed up Bayesian atmospheric retrievals, I build emulators of radiative transfer models and develop more efficient methods for sampling the posterior distribution.</p>
+  </div>
+</section>
+
+<section class="tools">
+  <div class="section-heading"><h2>Atmospheric retrieval</h2><a href="{{ '/projects' | relative_url }}">All projects</a></div>
+  {% include retrievals.html level=3 %}
+</section>
+
+<details id="thermal-model" class="credits">
+  <summary>ExoReL spectra and artwork</summary>
+  <p>I used <a href="{{ '/ExoReL/' | relative_url }}">ExoReL</a> to model the same Earth-like planet in reflected light and thermal emission. Both spectra assume a surface temperature of 294 K, 30% cloud cover and a phase angle of 60°. The resolving power is about 500, with no added noise.</p>
+  <div class="spectral-pair">
+    <figure class="spectrum-plot reflected-model">
+      <figcaption>Reflected light <small>Planet-to-star contrast (×10⁻¹⁰)</small></figcaption>
+      <div class="spectral-axes" role="group" aria-label="Reflected contrast peaks in the near ultraviolet and falls across the visible and near infrared, with deep water bands near 1.4 and 1.9 micrometers.">
+        <span class="trace">{% include bands-reflection.html %}</span><div class="y-ticks"><span>3</span><span>2</span><span>1</span><span>0</span></div>
+        <div class="x-ticks"><span>0.2</span><span>0.8</span><span>1.4</span><span>2.0</span></div>
+      </div>
+      <div class="axis-title">Wavelength (µm)</div>
+    </figure>
+    <figure class="spectrum-plot emitted-model">
+      <figcaption>Thermal emission <small>Flux density at 10 pc (10⁻²¹ W m⁻² µm⁻¹)</small></figcaption>
+      <div class="spectral-axes" role="group" aria-label="Thermal flux density peaks near 10.4 micrometers. Ozone absorbs near 9.6 micrometers and carbon dioxide near 15 micrometers.">
+        <span class="trace">{% include bands-emission.html %}</span><div class="y-ticks"><span>10</span><span>5</span><span>0</span></div>
+        <div class="x-ticks"><span>5</span><span>10</span><span>15</span><span>20</span></div>
+      </div>
+      <div class="axis-title">Wavelength (µm)</div>
+    </figure>
+  </div>
+  <p>Each tick marks a model bin where the labeled molecule absorbs light. Select a formula to see the wavelength. In reflected light, water absorbs near 1.4 and 1.9 µm. In the thermal infrared, the dips near 9.6 and 15 µm trace ozone and carbon dioxide. I subtracted the reflected component from the total infrared flux to isolate the planet’s own emission.</p>
+  <p>The planet illustrations are AI-generated, not telescope images. The infrared colors represent heat. The <a href="{{ '/ExoReL/#from-spectra-to-posteriors' | relative_url }}">retrieval example</a> uses a separate dataset.</p>
+</details>
+<script>document.querySelectorAll('a[href="#thermal-model"]').forEach(function(link){link.addEventListener('click',function(){document.getElementById('thermal-model').open=true;});});</script>
